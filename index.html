@@ -10,29 +10,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --ink: #0a1612;
-    --ink-2: #0b1a15;
-    --plate: #0e211b;
-    --plate-2: #10261f;
-    --hairline: #244036;
-    --hairline-soft: #1a3129;
-    --gold: #c9a24a;
-    --gold-dim: #9a7c3a;
-    --cyan: #58d6bd;
-    --amber: #d58a45;
-    --danger: #d2795e;
-    --ivory: #ece7da;
-    --muted: #8ea197;
-    --muted-2: #7f9589;
+    --ink: #0a192f;
+    --ink-2: #081429;
+    --plate: #112240;
+    --plate-2: #16294c;
+    --hairline: #233554;
+    --hairline-soft: #1b2d4a;
+    --gold: #64ffda;
+    --gold-dim: #3caa96;
+    --cyan: #64ffda;
+    --amber: #e3b341;
+    --danger: #ff7b72;
+    --ivory: #e6f1ff;
+    --muted: #8892b0;
+    --muted-2: #93a0c2;
     --serif: "Spectral", Georgia, "Times New Roman", serif;
     --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scrollbar-color: #294a3e var(--ink); }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: #2b3f63 var(--ink); }
   body {
     margin: 0;
-    background: linear-gradient(180deg, #0c1d16 0%, var(--ink) 360px);
+    background: linear-gradient(180deg, #0c2144 0%, var(--ink) 360px);
     background-color: var(--ink);
     color: var(--ivory);
     font-family: var(--serif);
@@ -42,13 +42,13 @@
   }
 
   /* browser surfaces, themed from the palette */
-  ::selection { background: rgba(88,214,189,0.24); color: #fff; }
+  ::selection { background: rgba(100,255,218,0.22); color: #fff; }
   ::-webkit-scrollbar { width: 12px; height: 12px; }
   ::-webkit-scrollbar-track { background: var(--ink); }
-  ::-webkit-scrollbar-thumb { background: #22413663; border: 3px solid var(--ink); border-radius: 8px; background-clip: padding-box; }
-  ::-webkit-scrollbar-thumb:hover { background: #2f5444; border: 3px solid var(--ink); background-clip: padding-box; }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
-  a { color: var(--cyan); text-decoration-color: #58d6bd66; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .2s ease; }
+  ::-webkit-scrollbar-thumb { background: #23355488; border: 3px solid var(--ink); border-radius: 8px; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: #2e4a72; border: 3px solid var(--ink); background-clip: padding-box; }
+  :focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; border-radius: 2px; }
+  a { color: var(--cyan); text-decoration-color: #64ffda66; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .2s ease; }
   a:hover { text-decoration-color: var(--cyan); }
 
   .wrap { max-width: 1020px; margin: 0 auto; padding: 0 28px; }
@@ -59,7 +59,7 @@
     gap: 16px; flex-wrap: wrap;
     padding: 24px 0 18px; border-bottom: 1px solid var(--hairline-soft);
   }
-  .site .sig { font-size: 18px; font-weight: 500; letter-spacing: 0.01em; }
+  .site .sig { font-size: 18px; font-weight: 500; letter-spacing: 0.01em; color: var(--cyan); }
   .site .site-loc { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 
   /* ---------- hero ---------- */
@@ -72,7 +72,7 @@
     letter-spacing: -0.015em;
     margin: 0 0 22px;
   }
-  .lede { font-size: 19px; color: #cfd6cf; margin: 0; max-width: 37rem; }
+  .lede { font-size: 19px; color: #ccd6f6; margin: 0; max-width: 37rem; }
   .lede .tail { color: var(--muted); }
 
   /* ---------- records ---------- */
@@ -90,7 +90,7 @@
     background: linear-gradient(180deg, var(--plate-2), var(--plate));
     border: 1px solid var(--hairline);
     border-radius: 3px;
-    box-shadow: 0 1px 0 rgba(201,162,74,0.08) inset, 0 40px 80px -50px #000;
+    box-shadow: 0 1px 0 rgba(100,255,218,0.06) inset, 0 40px 80px -50px #000;
   }
   .instrument::before {
     content: "";
@@ -124,8 +124,8 @@
   .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .scheme { font-size: 22px; font-weight: 500; margin: 2px 0 0; transition: color .5s ease; }
   .posture { font-family: var(--mono); font-size: 12px; padding: 5px 11px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
-  .posture.vulnerable { color: var(--amber); }
-  .posture.hedged { color: var(--gold); }
+  .posture.vulnerable { color: var(--danger); }
+  .posture.hedged { color: var(--amber); }
   .posture.safe { color: var(--cyan); }
 
   .ctrl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 20px 0 14px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft); border-radius: 2px; overflow: hidden; }
@@ -133,9 +133,9 @@
   .cell .ck { font-size: 13px; color: var(--muted); margin: 0 0 7px; font-style: italic; }
   .cell .cv { font-family: var(--mono); font-size: 15px; color: var(--ivory); }
 
-  .keyline { font-family: var(--mono); font-size: 13.5px; color: #bfcabf; word-break: break-all; line-height: 1.7; }
+  .keyline { font-family: var(--mono); font-size: 13.5px; color: #aab6da; word-break: break-all; line-height: 1.7; }
   .keyline .tag { color: var(--muted-2); }
-  .posture-note { font-size: 15.5px; color: #cfd6cf; margin: 14px 0 0; max-width: 46rem; }
+  .posture-note { font-size: 15.5px; color: #ccd6f6; margin: 14px 0 0; max-width: 46rem; }
 
   .reissue { animation: reissue .62s cubic-bezier(.2,.7,.2,1); }
   @keyframes reissue { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
@@ -148,7 +148,7 @@
   .phase .n { font-family: var(--mono); font-size: 11px; color: var(--muted-2); }
   .phase .t { font-size: 15px; color: var(--muted); margin-top: 2px; transition: color .5s ease; }
   .phase.active .t { color: var(--ivory); }
-  .phase.done .t { color: #b6c2b8; }
+  .phase.done .t { color: #aab6da; }
 
   .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
   button {
@@ -184,21 +184,21 @@
   .dtable .v.lbl { font-family: var(--serif); font-size: 16px; color: var(--ivory); }
   .dtable .v.dim { color: var(--muted-2); }
   .dtable .v.gold { color: var(--gold); }
-  .cmp-note { font-size: 15.5px; color: #cfd6cf; margin: 20px 0 0; max-width: 48rem; }
+  .cmp-note { font-size: 15.5px; color: #ccd6f6; margin: 20px 0 0; max-width: 48rem; }
 
   /* ---------- auditor rules + readout ---------- */
   .rules { margin: 4px 0 0; }
-  .rule { display: grid; grid-template-columns: 74px 66px 1fr; gap: 10px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px dotted var(--hairline-soft); font-size: 15.5px; color: #d6ddd6; }
+  .rule { display: grid; grid-template-columns: 74px 66px 1fr; gap: 10px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px dotted var(--hairline-soft); font-size: 15.5px; color: #ccd6f6; }
   .rule:last-child { border-bottom: 0; }
   .rule .id { font-family: var(--mono); color: var(--muted); font-size: 13px; }
-  .rule code { font-family: var(--mono); font-size: 13px; background: #14271f; padding: 1px 5px; border-radius: 3px; color: #cdd8cf; }
+  .rule code { font-family: var(--mono); font-size: 13px; background: #15284a; padding: 1px 5px; border-radius: 3px; color: #c3cdeb; }
   .sev { font-family: var(--mono); font-size: 11px; padding: 3px 7px; border: 1px solid currentColor; border-radius: 2px; justify-self: start; letter-spacing: 0.03em; }
   .sev.high { color: var(--danger); }
   .sev.med { color: var(--amber); }
   .sev.low { color: var(--muted-2); }
 
   .readout { font-family: var(--mono); font-size: 13px; background: var(--ink-2); border: 1px solid var(--hairline-soft); border-radius: 3px; padding: 16px 18px; margin-top: 24px; overflow-x: auto; }
-  .ro-head { color: #c7d2c9; line-height: 1.9; white-space: nowrap; }
+  .ro-head { color: #c3cdeb; line-height: 1.9; white-space: nowrap; }
   .ro-head .dim { color: var(--muted-2); }
   .ro-sep { height: 10px; }
   .ro-row { display: grid; grid-template-columns: 72px 62px 1fr; gap: 12px; line-height: 2; white-space: nowrap; }
@@ -219,7 +219,7 @@
   .meta-row .lic { color: var(--gold); }
 
   footer { padding: 54px 0 72px; border-top: 1px solid var(--hairline-soft); margin-top: 8px; }
-  footer p { margin: 0 0 16px; max-width: 46rem; color: #cfd6cf; font-size: 16px; }
+  footer p { margin: 0 0 16px; max-width: 46rem; color: #ccd6f6; font-size: 16px; }
   .foot-links { display: flex; gap: 10px 24px; flex-wrap: wrap; font-family: var(--mono); font-size: 13.5px; margin: 0 0 20px; }
   footer .credit { font-family: var(--mono); font-size: 13px; color: var(--muted-2); }
 
@@ -275,10 +275,10 @@
           <div class="asset-row">
             <div class="seal" aria-hidden="true">
               <svg width="74" height="74" viewBox="0 0 80 80" fill="none">
-                <circle cx="40" cy="40" r="38.6" stroke="#c9a24a" stroke-opacity="0.55" stroke-width="0.8"/>
-                <circle cx="40" cy="40" r="36.4" stroke="#9a7c3a" stroke-opacity="0.5" stroke-width="0.6"/>
-                <circle cx="40" cy="40" r="37.5" stroke="#c9a24a" stroke-opacity="0.45" stroke-width="1.9" stroke-dasharray="0.5 2.25"/>
-                <g stroke="#c9a24a" stroke-opacity="0.5" stroke-width="0.8">
+                <circle cx="40" cy="40" r="38.6" stroke="#64ffda" stroke-opacity="0.55" stroke-width="0.8"/>
+                <circle cx="40" cy="40" r="36.4" stroke="#3caa96" stroke-opacity="0.5" stroke-width="0.6"/>
+                <circle cx="40" cy="40" r="37.5" stroke="#64ffda" stroke-opacity="0.45" stroke-width="1.9" stroke-dasharray="0.5 2.25"/>
+                <g stroke="#64ffda" stroke-opacity="0.5" stroke-width="0.8">
                   <line x1="40" y1="6.4" x2="40" y2="10.2"/>
                   <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(30 40 40)"/>
                   <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(60 40 40)"/>
@@ -292,9 +292,9 @@
                   <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(300 40 40)"/>
                   <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(330 40 40)"/>
                 </g>
-                <circle cx="40" cy="40" r="30" stroke="#c9a24a" stroke-opacity="0.4" stroke-width="0.7" stroke-dasharray="1.6 2.4"/>
-                <circle cx="40" cy="40" r="27.6" stroke="#9a7c3a" stroke-opacity="0.45" stroke-width="0.6" stroke-dasharray="1.6 2.4" stroke-dashoffset="2"/>
-                <circle cx="40" cy="40" r="23.3" stroke="#c9a24a" stroke-opacity="0.32" stroke-width="0.7"/>
+                <circle cx="40" cy="40" r="30" stroke="#64ffda" stroke-opacity="0.4" stroke-width="0.7" stroke-dasharray="1.6 2.4"/>
+                <circle cx="40" cy="40" r="27.6" stroke="#3caa96" stroke-opacity="0.45" stroke-width="0.6" stroke-dasharray="1.6 2.4" stroke-dashoffset="2"/>
+                <circle cx="40" cy="40" r="23.3" stroke="#64ffda" stroke-opacity="0.32" stroke-width="0.7"/>
               </svg>
               <span>ASSET<br>ID</span>
             </div>
@@ -464,7 +464,7 @@
       sigSize: "65 + 7,856 bytes", verifyGas: "~2.5M gas",
       key: '<span class="tag">ecdsa&nbsp;&nbsp;&nbsp;&nbsp;</span>0x4e9A2f1b7C8d5E6a3B0c9D8e7F6a5B4c3D2e1F0a<br><span class="tag">slh-dsa&nbsp;</span>0x303132333435363738393a3b3c3d3e3f…bdc45a88…e763c0ec',
       note: "Both signatures must verify. The asset is now safe against a premature quantum break of ECDSA and against a defect in a young post-quantum stack; it fails closed if either half is wrong.",
-      schemeColor: "var(--gold)"
+      schemeColor: "var(--amber)"
     },
     {
       scheme: "SLH-DSA-SHA2-128s", schemeId: "1", posture: "quantum-safe", postureClass: "safe",
