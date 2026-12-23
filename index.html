@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The asset outlives its key — crypto-agile titled assets</title>
+<title>Post-quantum cryptography for on-chain assets — Collins Musyimi</title>
+<meta name="description" content="Three projects making on-chain assets survive the day quantum computers break today's signatures: a crypto-agile asset registry with an on-chain SLH-DSA verifier, post-quantum ERC-4337 smart accounts, and a quantum-exposure auditor." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -19,20 +20,20 @@
     --gold-dim: #9a7c3a;
     --cyan: #58d6bd;
     --amber: #d58a45;
+    --danger: #d2795e;
     --ivory: #ece7da;
     --muted: #8ea197;
-    --muted-2: #748b80;
+    --muted-2: #7f9589;
     --serif: "Spectral", Georgia, "Times New Roman", serif;
     --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: #294a3e var(--ink); }
   body {
     margin: 0;
-    background:
-      radial-gradient(1200px 700px at 50% -10%, #102b22 0%, rgba(16,43,34,0) 60%),
-      var(--ink);
+    background: linear-gradient(180deg, #0c1d16 0%, var(--ink) 360px);
+    background-color: var(--ink);
     color: var(--ivory);
     font-family: var(--serif);
     font-size: 18px;
@@ -40,121 +41,107 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* browser surfaces, themed from the palette */
+  ::selection { background: rgba(88,214,189,0.24); color: #fff; }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: #22413663; border: 3px solid var(--ink); border-radius: 8px; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: #2f5444; border: 3px solid var(--ink); background-clip: padding-box; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+  a { color: var(--cyan); text-decoration-color: #58d6bd66; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .2s ease; }
+  a:hover { text-decoration-color: var(--cyan); }
+
   .wrap { max-width: 1020px; margin: 0 auto; padding: 0 28px; }
 
-  /* ---------- masthead ---------- */
-  .masthead { padding: 86px 0 34px; max-width: 42rem; }
-  .registry-mark {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: 0.02em;
-    color: var(--gold-dim);
-    margin: 0 0 26px;
+  /* ---------- letterhead ---------- */
+  .site {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px; flex-wrap: wrap;
+    padding: 24px 0 18px; border-bottom: 1px solid var(--hairline-soft);
   }
-  .registry-mark b { color: var(--gold); font-weight: 500; }
+  .site .sig { font-size: 18px; font-weight: 500; letter-spacing: 0.01em; }
+  .site .site-loc { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 34px 0 8px; max-width: 42rem; }
   h1 {
     font-family: var(--serif);
     font-weight: 500;
-    font-size: clamp(38px, 6vw, 62px);
-    line-height: 1.04;
-    letter-spacing: -0.01em;
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
     margin: 0 0 22px;
   }
-  .lede {
-    font-size: 19.5px;
-    color: #cfd6cf;
-    margin: 0;
-    max-width: 36rem;
-  }
+  .lede { font-size: 19px; color: #cfd6cf; margin: 0; max-width: 37rem; }
+  .lede .tail { color: var(--muted); }
+
+  /* ---------- records ---------- */
+  .rec { padding: 54px 0; }
+  .rec + .rec { border-top: 1px solid var(--hairline-soft); }
+  .rec.lead { padding-top: 12px; }
+  .sec-title { font-size: 27px; font-weight: 500; margin: 0 0 9px; letter-spacing: -0.01em; }
+  .sec-sub { color: var(--muted); margin: 0 0 24px; max-width: 42rem; }
+  .sub-title { font-size: 20px; font-weight: 500; margin: 46px 0 8px; letter-spacing: -0.01em; }
 
   /* ---------- the instrument ---------- */
   .instrument {
     position: relative;
-    margin: 40px 0 26px;
-    background:
-      linear-gradient(180deg, var(--plate-2), var(--plate));
+    margin: 4px 0 0;
+    background: linear-gradient(180deg, var(--plate-2), var(--plate));
     border: 1px solid var(--hairline);
     border-radius: 3px;
     box-shadow: 0 1px 0 rgba(201,162,74,0.08) inset, 0 40px 80px -50px #000;
   }
   .instrument::before {
-    /* intaglio hairline inset frame */
     content: "";
     position: absolute; inset: 9px;
     border: 1px solid var(--hairline-soft);
     border-radius: 2px;
     pointer-events: none;
   }
-
   .inst-head {
     display: flex; justify-content: space-between; align-items: baseline;
     gap: 16px; flex-wrap: wrap;
-    padding: 26px 30px 18px;
+    padding: 18px 30px 14px;
     border-bottom: 1px solid var(--hairline-soft);
   }
-  .inst-title { font-size: 21px; font-weight: 500; margin: 0; }
+  .inst-title { font-size: 20px; font-weight: 500; margin: 0; }
   .inst-ref { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
   .inst-body { padding: 8px 30px 28px; }
 
-  /* asset of record — the permanent anchor */
-  .record { padding: 22px 0; border-bottom: 1px solid var(--hairline-soft); }
+  .record { padding: 17px 0; border-bottom: 1px solid var(--hairline-soft); }
   .record:last-child { border-bottom: 0; }
-  .record-label {
-    font-size: 14px; color: var(--muted); margin: 0 0 12px; font-style: italic;
-  }
+  .record-label { font-size: 14px; color: var(--muted); margin: 0 0 12px; font-style: italic; }
   .asset-row { display: flex; align-items: center; gap: 20px; }
-  .seal {
-    flex: 0 0 auto; width: 74px; height: 74px; position: relative;
-    display: grid; place-items: center;
-  }
+  .seal { flex: 0 0 auto; width: 74px; height: 74px; position: relative; display: grid; place-items: center; }
   .seal svg { position: absolute; inset: 0; }
-  .seal span {
-    font-family: var(--mono); font-size: 10px; color: var(--gold);
-    text-align: center; line-height: 1.25; letter-spacing: 0.01em;
-  }
+  .seal span { font-family: var(--mono); font-size: 10px; color: var(--gold); text-align: center; line-height: 1.25; letter-spacing: 0.01em; }
   .asset-id { min-width: 0; }
   .asset-id .k { font-family: var(--mono); font-size: 15px; color: var(--ivory); word-break: break-all; }
   .asset-id .meta { font-size: 14px; color: var(--muted); margin-top: 6px; }
   .asset-id .meta .fixed { color: var(--gold); font-style: italic; }
 
-  /* controller of record — the part that migrates */
   .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .scheme { font-size: 22px; font-weight: 500; margin: 2px 0 0; transition: color .5s ease; }
-  .posture {
-    font-family: var(--mono); font-size: 12px; padding: 5px 11px;
-    border: 1px solid currentColor; border-radius: 2px; white-space: nowrap;
-  }
+  .posture { font-family: var(--mono); font-size: 12px; padding: 5px 11px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
   .posture.vulnerable { color: var(--amber); }
   .posture.hedged { color: var(--gold); }
   .posture.safe { color: var(--cyan); }
 
-  .ctrl-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 1px; margin: 20px 0 14px; background: var(--hairline-soft);
-    border: 1px solid var(--hairline-soft); border-radius: 2px; overflow: hidden;
-  }
+  .ctrl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 20px 0 14px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft); border-radius: 2px; overflow: hidden; }
   .cell { background: var(--plate); padding: 14px 16px; }
   .cell .ck { font-size: 13px; color: var(--muted); margin: 0 0 7px; font-style: italic; }
   .cell .cv { font-family: var(--mono); font-size: 15px; color: var(--ivory); }
-  .cell .cv small { color: var(--muted-2); font-size: 12px; }
 
   .keyline { font-family: var(--mono); font-size: 13.5px; color: #bfcabf; word-break: break-all; line-height: 1.7; }
   .keyline .tag { color: var(--muted-2); }
   .posture-note { font-size: 15.5px; color: #cfd6cf; margin: 14px 0 0; max-width: 46rem; }
 
-  /* re-issue motion */
   .reissue { animation: reissue .62s cubic-bezier(.2,.7,.2,1); }
-  @keyframes reissue {
-    0% { opacity: 0; transform: translateY(6px); }
-    100% { opacity: 1; transform: none; }
-  }
+  @keyframes reissue { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
 
-  /* ---------- stepper / controls ---------- */
   .stepper { display: flex; align-items: stretch; margin: 2px 0 4px; }
-  .phase {
-    flex: 1; text-align: left; position: relative; padding: 2px 0 0;
-  }
+  .phase { flex: 1; text-align: left; position: relative; padding: 2px 0 0; }
   .phase .bar { height: 2px; background: var(--hairline); margin-bottom: 11px; transition: background .5s ease; }
   .phase.done .bar { background: var(--gold-dim); }
   .phase.active .bar { background: var(--cyan); }
@@ -171,58 +158,85 @@
   }
   button:hover { background: #6ee0c9; }
   button:active { transform: translateY(1px); }
-  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   button.ghost { background: transparent; color: var(--muted); border-color: var(--hairline); }
   button.ghost:hover { color: var(--ivory); border-color: var(--muted); background: transparent; }
   button:disabled { opacity: .35; cursor: not-allowed; }
   .rot-cost { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
   .rot-cost b { color: var(--gold); font-weight: 500; }
 
-  /* ---------- ledger ---------- */
   .ledger { margin: 0 0 10px; }
-  .ledger-row {
-    display: grid; grid-template-columns: 1fr auto; gap: 12px;
-    font-family: var(--mono); font-size: 12.5px; color: var(--muted);
-    padding: 7px 0; border-bottom: 1px dotted var(--hairline-soft);
-  }
+  .ledger-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding: 7px 0; border-bottom: 1px dotted var(--hairline-soft); }
   .ledger-row span.g { color: var(--gold); }
 
-  /* ---------- comparison ---------- */
-  section.comparison { padding: 56px 0 10px; }
-  .sec-title { font-size: 27px; font-weight: 500; margin: 0 0 8px; }
-  .sec-sub { color: var(--muted); margin: 0 0 26px; max-width: 40rem; }
-  .cmp {
-    display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 0;
-    border: 1px solid var(--hairline); border-radius: 3px; overflow: hidden;
-  }
-  .cmp > div { padding: 15px 18px; border-bottom: 1px solid var(--hairline-soft); }
-  .cmp .rh { color: var(--muted); font-size: 15px; background: var(--ink-2); }
+  /* ---------- comparison + data tables ---------- */
+  .cmp, .dtable { display: grid; border: 1px solid var(--hairline); border-radius: 3px; overflow: hidden; }
+  .cmp { grid-template-columns: 1.1fr 1fr 1fr; }
+  .dtable.gas3 { grid-template-columns: 1fr 1.25fr 0.8fr; }
+  .cmp > div, .dtable > div { padding: 14px 18px; border-bottom: 1px solid var(--hairline-soft); }
+  .cmp .rh, .dtable .h { color: var(--muted); font-size: 15px; background: var(--ink-2); }
   .cmp .c1 { background: var(--plate); }
   .cmp .c2 { background: var(--plate-2); }
   .cmp .hd { font-weight: 500; font-size: 16px; border-bottom: 1px solid var(--hairline); }
   .cmp .hd.win { color: var(--cyan); }
-  .cmp .v { font-family: var(--mono); font-size: 14px; }
-  .cmp .v.win { color: var(--cyan); }
+  .cmp .v, .dtable .v { font-family: var(--mono); font-size: 14px; }
+  .cmp .v.win, .dtable .v.safe { color: var(--cyan); }
   .cmp .v.weak { color: var(--amber); }
+  .dtable .v.lbl { font-family: var(--serif); font-size: 16px; color: var(--ivory); }
+  .dtable .v.dim { color: var(--muted-2); }
+  .dtable .v.gold { color: var(--gold); }
   .cmp-note { font-size: 15.5px; color: #cfd6cf; margin: 20px 0 0; max-width: 48rem; }
 
+  /* ---------- auditor rules + readout ---------- */
+  .rules { margin: 4px 0 0; }
+  .rule { display: grid; grid-template-columns: 74px 66px 1fr; gap: 10px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px dotted var(--hairline-soft); font-size: 15.5px; color: #d6ddd6; }
+  .rule:last-child { border-bottom: 0; }
+  .rule .id { font-family: var(--mono); color: var(--muted); font-size: 13px; }
+  .rule code { font-family: var(--mono); font-size: 13px; background: #14271f; padding: 1px 5px; border-radius: 3px; color: #cdd8cf; }
+  .sev { font-family: var(--mono); font-size: 11px; padding: 3px 7px; border: 1px solid currentColor; border-radius: 2px; justify-self: start; letter-spacing: 0.03em; }
+  .sev.high { color: var(--danger); }
+  .sev.med { color: var(--amber); }
+  .sev.low { color: var(--muted-2); }
+
+  .readout { font-family: var(--mono); font-size: 13px; background: var(--ink-2); border: 1px solid var(--hairline-soft); border-radius: 3px; padding: 16px 18px; margin-top: 24px; overflow-x: auto; }
+  .ro-head { color: #c7d2c9; line-height: 1.9; white-space: nowrap; }
+  .ro-head .dim { color: var(--muted-2); }
+  .ro-sep { height: 10px; }
+  .ro-row { display: grid; grid-template-columns: 72px 62px 1fr; gap: 12px; line-height: 2; white-space: nowrap; }
+  .ro-row .id { color: var(--muted-2); }
+  .ro-row .hl-high { color: var(--danger); }
+  .ro-row .hl-med { color: var(--amber); }
+  .ro-row .hl-low { color: var(--muted-2); }
+
   /* ---------- facts ---------- */
-  section.facts { padding: 50px 0 20px; }
-  .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft); border-radius: 3px; overflow: hidden; }
+  .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; margin-top: 44px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft); border-radius: 3px; overflow: hidden; }
   .fact { background: var(--ink-2); padding: 20px; }
   .fact .fk { font-family: var(--mono); color: var(--gold); font-size: 20px; }
   .fact .fv { color: var(--muted); font-size: 15px; margin-top: 6px; }
 
-  footer { padding: 46px 0 70px; color: var(--muted-2); font-size: 15px; border-top: 1px solid var(--hairline-soft); margin-top: 48px; }
-  footer p { margin: 0 0 6px; max-width: 46rem; }
-  footer .mono { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  /* ---------- record meta ---------- */
+  .meta-row { display: flex; gap: 12px 26px; flex-wrap: wrap; align-items: center; margin-top: 26px; font-family: var(--mono); font-size: 12.5px; }
+  .meta-row .st { color: var(--muted-2); }
+  .meta-row .lic { color: var(--gold); }
+
+  footer { padding: 54px 0 72px; border-top: 1px solid var(--hairline-soft); margin-top: 8px; }
+  footer p { margin: 0 0 16px; max-width: 46rem; color: #cfd6cf; font-size: 16px; }
+  .foot-links { display: flex; gap: 10px 24px; flex-wrap: wrap; font-family: var(--mono); font-size: 13.5px; margin: 0 0 20px; }
+  footer .credit { font-family: var(--mono); font-size: 13px; color: var(--muted-2); }
 
   @media (max-width: 720px) {
     body { font-size: 17px; }
     .ctrl-grid { grid-template-columns: 1fr; }
     .cmp { grid-template-columns: 1fr; }
     .cmp .rh { background: var(--ink); color: var(--gold-dim); }
+    .dtable.gas3 { grid-template-columns: 1fr; }
+    .dtable .h { display: none; }
+    .dtable .v.lbl { padding-bottom: 2px; }
     .asset-row { flex-direction: column; align-items: flex-start; }
+    .inst-body { padding: 8px 20px 24px; }
+    .inst-head { padding: 22px 20px 16px; }
+    .rule { grid-template-columns: 70px 1fr; }
+    .rule .id { grid-column: 2; margin-top: -6px; }
+    .ro-row { grid-template-columns: 58px 54px 1fr; font-size: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
@@ -234,126 +248,204 @@
 <body>
 <main class="wrap">
 
-  <header class="masthead">
-    <p class="registry-mark">Crypto-Agile Anchor Registry · record <b>ERC-8325/annex</b></p>
-    <h1>The asset outlives its key.</h1>
-    <p class="lede">A tokenized land title should still be valid in 2050. The signature securing it won't be — quantum computers break ECDSA. So the asset's controlling key migrates to post-quantum cryptography while its on-chain identity never moves.</p>
+  <header class="site">
+    <span class="sig">Collins Musyimi</span>
+    <span class="site-loc">Post-quantum cryptography for on-chain assets</span>
   </header>
 
-  <!-- THE INSTRUMENT -->
-  <div class="instrument" id="instrument">
-    <div class="inst-head">
-      <h2 class="inst-title">Title instrument</h2>
-      <span class="inst-ref">live · on-chain state</span>
+  <section class="hero">
+    <h1>The asset outlives its key.</h1>
+    <p class="lede">A tokenized land title should still be valid in 2050, but the ECDSA signature securing it won't be once a quantum computer can run Shor's algorithm. Three projects make on-chain assets outlive that break: a crypto-agile asset registry, post-quantum smart accounts, and an auditor that finds the exposure first. <span class="tail">The mechanism runs live below.</span></p>
+  </section>
+
+  <!-- RECORD 1 — titled assets -->
+  <section class="rec lead" id="titled-assets">
+    <h2 class="sec-title">Quantum-safe titled assets</h2>
+    <p class="sec-sub">Rotate an asset's controlling signature from ECDSA to post-quantum, without its on-chain identity ever changing. Step through it:</p>
+
+    <div class="instrument" id="instrument">
+      <div class="inst-head">
+        <h3 class="inst-title">Title instrument</h3>
+        <span class="inst-ref">live · on-chain state</span>
+      </div>
+      <div class="inst-body">
+
+        <div class="record">
+          <p class="record-label">Asset of record</p>
+          <div class="asset-row">
+            <div class="seal" aria-hidden="true">
+              <svg width="74" height="74" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="38.6" stroke="#c9a24a" stroke-opacity="0.55" stroke-width="0.8"/>
+                <circle cx="40" cy="40" r="36.4" stroke="#9a7c3a" stroke-opacity="0.5" stroke-width="0.6"/>
+                <circle cx="40" cy="40" r="37.5" stroke="#c9a24a" stroke-opacity="0.45" stroke-width="1.9" stroke-dasharray="0.5 2.25"/>
+                <g stroke="#c9a24a" stroke-opacity="0.5" stroke-width="0.8">
+                  <line x1="40" y1="6.4" x2="40" y2="10.2"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(30 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(60 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(90 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(120 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(150 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(180 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(210 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(240 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(270 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(300 40 40)"/>
+                  <line x1="40" y1="6.4" x2="40" y2="10.2" transform="rotate(330 40 40)"/>
+                </g>
+                <circle cx="40" cy="40" r="30" stroke="#c9a24a" stroke-opacity="0.4" stroke-width="0.7" stroke-dasharray="1.6 2.4"/>
+                <circle cx="40" cy="40" r="27.6" stroke="#9a7c3a" stroke-opacity="0.45" stroke-width="0.6" stroke-dasharray="1.6 2.4" stroke-dashoffset="2"/>
+                <circle cx="40" cy="40" r="23.3" stroke="#c9a24a" stroke-opacity="0.32" stroke-width="0.7"/>
+              </svg>
+              <span>ASSET<br>ID</span>
+            </div>
+            <div class="asset-id">
+              <div class="k" id="assetId">0xdeed0000000000000000000000000000000000000000000000000000deed0001</div>
+              <div class="meta">Parcel anchor · <span class="fixed">unchanged across every rotation</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="record">
+          <p class="record-label">Controller of record</p>
+          <div id="ctrl">
+            <div class="ctrl-top">
+              <h3 class="scheme" id="scheme">ECDSA (secp256k1)</h3>
+              <span class="posture vulnerable" id="posture">quantum-vulnerable</span>
+            </div>
+            <div class="ctrl-grid">
+              <div class="cell"><p class="ck">signature scheme id</p><p class="cv" id="schemeId">0</p></div>
+              <div class="cell"><p class="ck">signature size</p><p class="cv" id="sigSize">65 bytes</p></div>
+              <div class="cell"><p class="ck">on-chain verify</p><p class="cv" id="verifyGas">~3.6k gas</p></div>
+            </div>
+            <div class="keyline" id="keyline"><span class="tag">controller&nbsp;</span>0x4e9A2f1b7C8d5E6a3B0c9D8e7F6a5B4c3D2e1F0a</div>
+            <p class="posture-note" id="note">Secure today, but forgeable by anyone with a large quantum computer (Shor's algorithm). Fine while that's not a threat, but not for a 30-year title.</p>
+          </div>
+        </div>
+
+        <div class="record">
+          <div class="stepper" id="stepper">
+            <div class="phase" data-i="0"><div class="bar"></div><div class="n">phase 1</div><div class="t">ECDSA</div></div>
+            <div class="phase" data-i="1"><div class="bar"></div><div class="n">phase 2</div><div class="t">Hybrid</div></div>
+            <div class="phase" data-i="2"><div class="bar"></div><div class="n">phase 3</div><div class="t">Post-quantum</div></div>
+          </div>
+          <div class="controls">
+            <button id="advance">Rotate to hybrid</button>
+            <button id="reset" class="ghost">Reset to issuance</button>
+            <span class="rot-cost">last rotation cost <b id="rotCost">—</b></span>
+          </div>
+        </div>
+
+        <div class="record">
+          <p class="record-label">Rotation ledger</p>
+          <div class="ledger" id="ledger">
+            <div class="ledger-row"><span>Issued under ECDSA</span><span class="g">—</span></div>
+          </div>
+        </div>
+
+      </div>
     </div>
-    <div class="inst-body">
 
-      <!-- permanent anchor -->
-      <div class="record">
-        <p class="record-label">Asset of record</p>
-        <div class="asset-row">
-          <div class="seal" aria-hidden="true">
-            <svg width="74" height="74" viewBox="0 0 74 74" fill="none">
-              <circle cx="37" cy="37" r="35.5" stroke="#c9a24a" stroke-opacity="0.5"/>
-              <circle cx="37" cy="37" r="30"   stroke="#c9a24a" stroke-opacity="0.3"/>
-              <circle cx="37" cy="37" r="25"   stroke="#9a7c3a" stroke-opacity="0.5" stroke-dasharray="2 3"/>
-            </svg>
-            <span>ASSET<br>ID</span>
-          </div>
-          <div class="asset-id">
-            <div class="k" id="assetId">0xdeed0000000000000000000000000000000000000000000000000000deed0001</div>
-            <div class="meta">Parcel anchor · <span class="fixed">unchanged across every rotation</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- migrating controller -->
-      <div class="record">
-        <p class="record-label">Controller of record</p>
-        <div id="ctrl">
-          <div class="ctrl-top">
-            <h3 class="scheme" id="scheme">ECDSA (secp256k1)</h3>
-            <span class="posture vulnerable" id="posture">quantum-vulnerable</span>
-          </div>
-
-          <div class="ctrl-grid">
-            <div class="cell"><p class="ck">signature scheme id</p><p class="cv" id="schemeId">0</p></div>
-            <div class="cell"><p class="ck">signature size</p><p class="cv" id="sigSize">65 bytes</p></div>
-            <div class="cell"><p class="ck">on-chain verify</p><p class="cv" id="verifyGas">~3.6k gas</p></div>
-          </div>
-
-          <div class="keyline" id="keyline"><span class="tag">controller&nbsp;</span>0x4e9A2f1b7C8d5E6a3B0c9D8e7F6a5B4c3D2e1F0a</div>
-          <p class="posture-note" id="note">Secure today, but forgeable by anyone with a large quantum computer (Shor's algorithm). Fine while that's not a threat — not fine for a 30-year title.</p>
-        </div>
-      </div>
-
-      <!-- stepper -->
-      <div class="record">
-        <div class="stepper" id="stepper">
-          <div class="phase" data-i="0"><div class="bar"></div><div class="n">phase 1</div><div class="t">ECDSA</div></div>
-          <div class="phase" data-i="1"><div class="bar"></div><div class="n">phase 2</div><div class="t">Hybrid</div></div>
-          <div class="phase" data-i="2"><div class="bar"></div><div class="n">phase 3</div><div class="t">Post-quantum</div></div>
-        </div>
-
-        <div class="controls">
-          <button id="advance">Rotate to hybrid</button>
-          <button id="reset" class="ghost">Reset to issuance</button>
-          <span class="rot-cost">last rotation cost <b id="rotCost">—</b></span>
-        </div>
-      </div>
-
-      <!-- ledger -->
-      <div class="record">
-        <p class="record-label">Rotation ledger</p>
-        <div class="ledger" id="ledger">
-          <div class="ledger-row"><span>Issued under ECDSA</span><span class="g">—</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- COMPARISON -->
-  <section class="comparison">
-    <h2 class="sec-title">Why hash-based, not lattice</h2>
-    <p class="sec-sub">ML-DSA (Dilithium) has far smaller signatures. On the EVM it's still the wrong tool — and the measured numbers say why.</p>
+    <h3 class="sub-title">Why hash-based, not lattice</h3>
+    <p class="sec-sub">ML-DSA (Dilithium) has far smaller signatures. On the EVM it's still the wrong tool, and the measured numbers say why.</p>
     <div class="cmp">
       <div class="rh hd">&nbsp;</div>
       <div class="c1 hd win">SLH-DSA-SHA2-128s</div>
       <div class="c2 hd">ML-DSA-44</div>
-
       <div class="rh">public key</div>
       <div class="c1 v win">32 B</div>
       <div class="c2 v">1,312 B</div>
-
       <div class="rh">signature</div>
       <div class="c1 v weak">7,856 B</div>
       <div class="c2 v win">2,420 B</div>
-
       <div class="rh">on-chain verify</div>
       <div class="c1 v win">~3.0M gas (measured)</div>
       <div class="c2 v weak">impractical (≫ a block)</div>
-
       <div class="rh">core primitive</div>
       <div class="c1 v">SHA-256 (EVM precompile)</div>
       <div class="c2 v">SHAKE + NTT (no precompile)</div>
     </div>
-    <p class="cmp-note">ML-DSA wins on signature size, but its verification needs SHAKE — which the EVM has no precompile for — plus a number-theoretic transform and thousands of modular multiplications. SLH-DSA reduces entirely to the SHA-256 precompile, so it's the only one of the two that verifies on-chain at a usable cost today.</p>
-  </section>
+    <p class="cmp-note">ML-DSA wins on signature size, but its verification needs SHAKE, which the EVM has no precompile for, plus a number-theoretic transform and thousands of modular multiplications. SLH-DSA reduces entirely to the SHA-256 precompile, so it's the only one of the two that verifies on-chain at a usable cost today.</p>
 
-  <!-- FACTS -->
-  <section class="facts">
     <div class="facts-grid">
       <div class="fact"><div class="fk">FIPS 205</div><div class="fv">SLH-DSA "simple" instance, verified on-chain</div></div>
       <div class="fact"><div class="fk">byte-exact</div><div class="fv">Pinned to a real reference vector — rejects any tampered byte</div></div>
       <div class="fact"><div class="fk">~74k gas</div><div class="fv">A rotation, because the outgoing key authorizes it</div></div>
       <div class="fact"><div class="fk">9 / 9</div><div class="fv">Tests green, including the full transition window</div></div>
     </div>
+
+    <div class="meta-row">
+      <span class="st">Private repository</span>
+      <span class="st">EIP-style spec annex (PDF)</span>
+      <span class="st">Solidity · Foundry · ERC-8325 · ERC-4337</span>
+    </div>
+  </section>
+
+  <!-- RECORD 2 — account abstraction -->
+  <section class="rec" id="account-abstraction">
+    <h2 class="sec-title">Post-quantum smart accounts</h2>
+    <p class="sec-sub">The same on-chain verifier, unbound from titled assets: an ERC-4337 account you can own with a post-quantum key — or, through the transition, with both keys at once. Each validation path, measured:</p>
+    <div class="dtable gas3">
+      <div class="h">account</div>
+      <div class="h">signer</div>
+      <div class="h">validation gas</div>
+      <div class="v lbl">ECDSA</div>
+      <div class="v dim">secp256k1 key</div>
+      <div class="v">~3.6k</div>
+      <div class="v lbl">Post-quantum</div>
+      <div class="v dim">SLH-DSA key</div>
+      <div class="v gold">~2.44M</div>
+      <div class="v lbl">Hybrid</div>
+      <div class="v dim">ECDSA + SLH-DSA</div>
+      <div class="v gold">~2.45M</div>
+    </div>
+    <p class="cmp-note">The post-quantum path costs more, so it's spent where it counts, on account-level authorization, while cheap classical signatures carry routine traffic until an owner chooses to migrate. The hybrid account fails closed: both signatures must verify, or validation reverts.</p>
+    <div class="meta-row">
+      <a href="https://github.com/Musyimi97/pq-account-abstraction">github.com/Musyimi97/pq-account-abstraction</a>
+      <span class="lic">Public · MIT</span>
+      <span class="st">Solidity · Foundry · ERC-4337 v0.7</span>
+    </div>
+  </section>
+
+  <!-- RECORD 3 — auditor -->
+  <section class="rec" id="auditor">
+    <h2 class="sec-title">Find the exposure before you migrate</h2>
+    <p class="sec-sub">You can't make a contract quantum-safe until you know where its vulnerable cryptography is. This auditor reads the compiled contracts with Slither and reports the quantum-breakable primitives, plus the patterns that would block a later migration, as JSON, SARIF, and a CI gate.</p>
+
+    <div class="rules">
+      <div class="rule"><span class="sev high">HIGH</span><span class="id">QEA001</span><span>ECDSA / secp256k1 recovery — <code>ecrecover</code></span></div>
+      <div class="rule"><span class="sev high">HIGH</span><span class="id">QEA002</span><span>Pairing / BLS precompiles — bn128, BLS12-381</span></div>
+      <div class="rule"><span class="sev high">HIGH</span><span class="id">QEA003</span><span>KZG commitments — point-evaluation precompile</span></div>
+      <div class="rule"><span class="sev med">MEDIUM</span><span class="id">QEA004</span><span>Non-agile verification — no scheme-migration path</span></div>
+      <div class="rule"><span class="sev low">LOW</span><span class="id">QEA005</span><span>Single hardcoded signer, no rotation</span></div>
+    </div>
+
+    <div class="readout" aria-label="Sample auditor output">
+      <div class="ro-head">quantum-exposure-auditor 0.1.0 <span class="dim">· ./contracts</span></div>
+      <div class="ro-head">findings: 8 <span class="dim">(HIGH 5, MEDIUM 2, LOW 1)</span></div>
+      <div class="ro-sep"></div>
+      <div class="ro-row"><span class="hl-high">HIGH</span><span class="id">QEA001</span><span>VulnEcrecover.isValid — ecrecover / secp256k1</span></div>
+      <div class="ro-row"><span class="hl-high">HIGH</span><span class="id">QEA003</span><span>VulnKzg.verifyKzg — KZG point-evaluation (0x0a)</span></div>
+      <div class="ro-row"><span class="hl-high">HIGH</span><span class="id">QEA002</span><span>VulnPairing.pairing — bn128 pairing (0x08)</span></div>
+      <div class="ro-row"><span class="hl-med">MEDIUM</span><span class="id">QEA004</span><span>NonAgileVerifier — no scheme-migration path</span></div>
+      <div class="ro-row"><span class="hl-low">LOW</span><span class="id">QEA005</span><span>NonAgileVerifier — single hardcoded signer</span></div>
+    </div>
+    <p class="cmp-note">Sample run against the bundled fixtures. The crypto-agile fixture returns zero findings — detection with no false positives.</p>
+
+    <div class="meta-row">
+      <a href="https://github.com/Musyimi97/quantum-exposure-auditor">github.com/Musyimi97/quantum-exposure-auditor</a>
+      <span class="lic">Public · MIT</span>
+      <span class="st">Python · Slither · SARIF</span>
+    </div>
   </section>
 
   <footer>
-    <p>A working reference implementation: an on-chain SLH-DSA verifier ported from the FIPS 205 reference C, a crypto-agile anchor registry with ECDSA → hybrid → post-quantum rotation, and a minimal ERC-4337 account that signs via the registry controller.</p>
-    <p class="mono">Solidity · Foundry · FIPS 205 SLH-DSA · ERC-4337 · ERC-8325</p>
+    <p>One body of work on post-quantum security for on-chain assets: migrate an asset's cryptography in place, own an account with a post-quantum key, and audit what's still exposed.</p>
+    <div class="foot-links">
+      <a href="https://github.com/Musyimi97/pq-account-abstraction">pq-account-abstraction</a>
+      <a href="https://github.com/Musyimi97/quantum-exposure-auditor">quantum-exposure-auditor</a>
+      <a href="https://github.com/Musyimi97">github.com/Musyimi97</a>
+    </div>
+    <p class="credit">Collins Musyimi · Solidity · Foundry · FIPS 205 SLH-DSA</p>
   </footer>
 
 </main>
@@ -364,30 +456,26 @@
       scheme: "ECDSA (secp256k1)", schemeId: "0", posture: "quantum-vulnerable", postureClass: "vulnerable",
       sigSize: "65 bytes", verifyGas: "~3.6k gas",
       key: '<span class="tag">controller&nbsp;</span>0x4e9A2f1b7C8d5E6a3B0c9D8e7F6a5B4c3D2e1F0a',
-      note: "Secure today, but forgeable by anyone with a large quantum computer (Shor's algorithm). Fine while that's not a threat — not fine for a 30-year title.",
+      note: "Secure today, but forgeable by anyone with a large quantum computer (Shor's algorithm). Fine while that's not a threat, but not for a 30-year title.",
       schemeColor: "var(--ivory)"
     },
     {
       scheme: "Hybrid — ECDSA + SLH-DSA", schemeId: "2", posture: "hedged (both required)", postureClass: "hedged",
       sigSize: "65 + 7,856 bytes", verifyGas: "~2.5M gas",
       key: '<span class="tag">ecdsa&nbsp;&nbsp;&nbsp;&nbsp;</span>0x4e9A2f1b7C8d5E6a3B0c9D8e7F6a5B4c3D2e1F0a<br><span class="tag">slh-dsa&nbsp;</span>0x303132333435363738393a3b3c3d3e3f…bdc45a88…e763c0ec',
-      note: "Both signatures must verify. The asset is now safe against a premature quantum break of ECDSA and against a defect in a young post-quantum stack — fails closed if either half is wrong.",
+      note: "Both signatures must verify. The asset is now safe against a premature quantum break of ECDSA and against a defect in a young post-quantum stack; it fails closed if either half is wrong.",
       schemeColor: "var(--gold)"
     },
     {
       scheme: "SLH-DSA-SHA2-128s", schemeId: "1", posture: "quantum-safe", postureClass: "safe",
       sigSize: "7,856 bytes", verifyGas: "~3.0M gas",
       key: '<span class="tag">pubkey&nbsp;&nbsp;</span>0x303132333435363738393a3b3c3d3e3fbdc45a888407f707d0cf7744e763c0ec',
-      note: "Hash-based, standardized as FIPS 205. Its security rests on SHA-256, which a quantum computer only weakens by half — there is no known attack. The classical key is retired.",
+      note: "Hash-based, standardized as FIPS 205. Its security rests on SHA-256, which a quantum computer only weakens by half, so there is no known attack. The classical key is retired.",
       schemeColor: "var(--cyan)"
     }
   ];
   const ROT_COST = ["—", "~74k gas", "~74k gas (hybrid proof)"];
-  const LEDGER = [
-    "Issued under ECDSA",
-    "Rotated ECDSA → hybrid",
-    "Rotated hybrid → post-quantum"
-  ];
+  const LEDGER = ["Issued under ECDSA", "Rotated ECDSA → hybrid", "Rotated hybrid → post-quantum"];
 
   let i = 0;
   const $ = (id) => document.getElementById(id);
@@ -407,19 +495,16 @@
     $("note").textContent = p.note;
     $("rotCost").textContent = ROT_COST[i];
 
-    // stepper
     document.querySelectorAll(".phase").forEach((el, idx) => {
       el.classList.toggle("active", idx === i);
       el.classList.toggle("done", idx < i);
     });
 
-    // advance button
     const adv = $("advance");
     if (i === 0) { adv.textContent = "Rotate to hybrid"; adv.disabled = false; }
     else if (i === 1) { adv.textContent = "Rotate to post-quantum"; adv.disabled = false; }
     else { adv.textContent = "Fully migrated"; adv.disabled = true; }
 
-    // ledger
     const led = $("ledger");
     led.innerHTML = "";
     for (let r = 0; r <= i; r++) {
@@ -429,7 +514,6 @@
       led.appendChild(row);
     }
 
-    // one orchestrated motion moment on re-issue
     if (animate && !reduce) {
       const c = $("ctrl");
       c.classList.remove("reissue"); void c.offsetWidth; c.classList.add("reissue");

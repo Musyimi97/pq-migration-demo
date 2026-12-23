@@ -1,0 +1,5 @@
+.impeccable/
+.DS_Store
+
+# Impeccable product record kept local (repos carry only their README as markdown)
+PRODUCT.md
